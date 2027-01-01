@@ -36,6 +36,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # Demo-only in-memory task storage.
 TASKS: list[dict] = []
 
+
 # --------------------------------------------------
 # REQUEST MODELS
 # --------------------------------------------------
@@ -62,8 +63,10 @@ class TaskRequest(BaseModel):
         pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$",
     )
 
+
 class TaskAction(BaseModel):
     task_id: str
+
 
 # --------------------------------------------------
 # EMAIL SERVICE - RESEND
@@ -119,6 +122,7 @@ async def send_email(
             detail="Could not connect to the email service.",
         )
 
+
 # --------------------------------------------------
 # EMAIL TEMPLATES
 # --------------------------------------------------
@@ -162,6 +166,7 @@ def customer_email_template(name: str, request: str) -> str:
     </html>
     """
 
+
 def admin_email_template(req: TaskRequest, task_id: str) -> str:
 
     safe_name = html.escape(req.name)
@@ -197,6 +202,7 @@ def admin_email_template(req: TaskRequest, task_id: str) -> str:
     </html>
     """
 
+
 # --------------------------------------------------
 # GEMINI AI INSTRUCTIONS
 # --------------------------------------------------
@@ -223,6 +229,7 @@ For email tasks, create a draft only; never send it.
 Use concise headings and actionable next steps.
 """
 
+
 TASK_LABELS = {
     "business_plan": "Business plan",
     "marketing_campaign": "Marketing campaign",
@@ -230,6 +237,7 @@ TASK_LABELS = {
     "email_draft": "Email draft",
     "meeting_summary": "Meeting summary",
 }
+
 
 # --------------------------------------------------
 # FALLBACK AI RESPONSES
@@ -321,6 +329,7 @@ def fallback_result(req: TaskRequest) -> str:
         "- [Add unresolved questions]\n"
     )
 
+
 # --------------------------------------------------
 # GEMINI AI GENERATION
 # --------------------------------------------------
@@ -390,6 +399,7 @@ async def generate_with_gemini(req: TaskRequest) -> str:
             detail="The AI provider returned an unexpected response.",
         )
 
+
 # --------------------------------------------------
 # ROUTES
 # --------------------------------------------------
@@ -399,6 +409,7 @@ async def dashboard():
 
     with open("static/index.html", "r", encoding="utf-8") as file:
         return file.read()
+
 
 @app.get("/health")
 async def health():
@@ -412,10 +423,12 @@ async def health():
         ),
     }
 
+
 @app.get("/api/tasks")
 async def list_tasks():
 
     return {"tasks": TASKS[:50]}
+
 
 @app.post("/api/tasks")
 async def create_task(req: TaskRequest):
@@ -480,6 +493,7 @@ async def create_task(req: TaskRequest):
         "message": "Your request was received and confirmation email was accepted by the email provider.",
     }
 
+
 @app.post("/api/tasks/approve")
 async def approve_task(action: TaskAction):
 
@@ -501,6 +515,7 @@ async def approve_task(action: TaskAction):
         "task": task,
         "message": "Marked as approved. No external content was published.",
     }
+
 
 @app.post("/api/tasks/reject")
 async def reject_task(action: TaskAction):
