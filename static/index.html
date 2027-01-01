@@ -1,62 +1,969 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>BusinessPilot AI</title>
+
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#25344e;--muted:#9aabc5;--blue:#68a5ff;--green:#48d6a0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#142545 0,transparent 35%),var(--bg);font:15px Inter,Segoe UI,Arial,sans-serif;color:#edf3ff}
-.wrap{max-width:1160px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
-.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#3978df,#8b5cf6);display:grid;place-items:center;font-size:22px}
-h1{font-size:25px;margin:0}p.sub{color:var(--muted);margin:5px 0 0}.pill{border:1px solid #285b4c;color:#7ce7bb;padding:7px 11px;border-radius:30px;font-size:12px}
-.hero{padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#14243e,#111a2b);margin-bottom:18px}
-.hero h2{margin:0 0 8px;font-size:23px}.hero p{color:var(--muted);margin:0;line-height:1.6}
-.grid{display:grid;grid-template-columns: minmax(0,1.1fr) minmax(300px,.9fr);gap:18px}.panel{background:rgba(17,26,43,.94);border:1px solid var(--line);border-radius:18px;padding:20px}
-h3{margin:0 0 16px;font-size:17px}.field{margin-bottom:14px}label{display:block;color:#c6d3e8;font-size:13px;margin-bottom:7px}
-input,select,textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #31425e;background:#0b1322;color:#f4f7ff;font:inherit;outline:none}
-textarea{min-height:150px;resize:vertical;line-height:1.5}input:focus,select:focus,textarea:focus{border-color:var(--blue)}
-button{border:0;border-radius:10px;padding:11px 15px;font-weight:650;cursor:pointer;background:var(--blue);color:#071426}
-button:disabled{opacity:.55;cursor:wait}.secondary{background:#263650;color:#eaf1ff}.danger{background:#4a2733;color:#ffdce4}
-.actions{display:flex;gap:9px;flex-wrap:wrap}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
-.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}.result{white-space:pre-wrap;line-height:1.65;color:#e1eaff;font-size:14px;overflow-wrap:anywhere}
-.task{border:1px solid var(--line);padding:13px;border-radius:12px;margin-bottom:10px;background:#0c1525}.taskhead{display:flex;justify-content:space-between;gap:10px}.task strong{font-size:13px}.tag{font-size:11px;color:#a9c7ff}.task p{color:var(--muted);font-size:12px;margin:7px 0}.task button{padding:7px 10px;font-size:12px}
-.empty{color:var(--muted);font-size:13px;padding:20px 0}.footer{color:#7789a5;font-size:12px;text-align:center;margin-top:22px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.wrap{padding:18px 13px}}
+:root {
+    color-scheme: dark;
+    --bg: #090d18;
+    --panel: #111a2b;
+    --line: #25344e;
+    --muted: #9aabc5;
+    --blue: #68a5ff;
+    --green: #48d6a0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at 10% 0%, #142545 0, transparent 35%), var(--bg);
+    font: 15px Inter, Segoe UI, Arial, sans-serif;
+    color: #edf3ff;
+}
+
+.wrap {
+    max-width: 1160px;
+    margin: auto;
+    padding: 28px 20px 60px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #3978df, #8b5cf6);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+h1 {
+    font-size: 25px;
+    margin: 0;
+}
+
+p.sub {
+    color: var(--muted);
+    margin: 5px 0 0;
+}
+
+.pill {
+    border: 1px solid #285b4c;
+    color: #7ce7bb;
+    padding: 7px 11px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.hero {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(120deg, #14243e, #111a2b);
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+    gap: 18px;
+}
+
+.panel {
+    background: rgba(17, 26, 43, .94);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+h3 {
+    margin: 0 0 16px;
+    font-size: 17px;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    color: #c6d3e8;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border-radius: 10px;
+    border: 1px solid #31425e;
+    background: #0b1322;
+    color: #f4f7ff;
+    font: inherit;
+    outline: none;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--blue);
+}
+
+button {
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-weight: 650;
+    cursor: pointer;
+    background: var(--blue);
+    color: #071426;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.secondary {
+    background: #263650;
+    color: #eaf1ff;
+}
+
+.danger {
+    background: #4a2733;
+    color: #ffdce4;
+}
+
+.actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.status {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    min-height: 18px;
+    line-height: 1.5;
+}
+
+.status.success {
+    color: var(--green);
+}
+
+.status.error {
+    color: #ff8798;
+}
+
+.result {
+    white-space: pre-wrap;
+    line-height: 1.65;
+    color: #e1eaff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.task {
+    border: 1px solid var(--line);
+    padding: 13px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: #0c1525;
+}
+
+.taskhead {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.task strong {
+    font-size: 13px;
+}
+
+.tag {
+    font-size: 11px;
+    color: #a9c7ff;
+}
+
+.task p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 7px 0;
+}
+
+.task button {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px 0;
+}
+
+.footer {
+    color: #7789a5;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 22px;
+}
+
+.email-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+@media(max-width: 800px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .wrap {
+        padding: 18px 13px;
+    }
+}
 </style>
 </head>
-<body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">✦</div><div><h1>BusinessPilot AI</h1><p class="sub">Business operations & automation workspace</p></div></div><span class="pill" id="mode">Checking AI mode…</span></header>
-<section class="hero"><h2>Turn business requests into actionable work.</h2><p>Generate business plans, marketing campaigns, lead assessments, email drafts and meeting summaries. Every result enters human review before any real-world action.</p></section>
-<div class="grid">
-<section class="panel">
-<h3>✧ Create an automation task</h3>
-<form id="taskForm">
-<div class="field"><label for="type">Task type</label><select id="type">
-<option value="business_plan">Business plan outline</option><option value="marketing_campaign">Marketing campaign</option><option value="lead_score">Lead qualification</option><option value="email_draft">Email draft</option><option value="meeting_summary">Meeting summary</option></select></div>
-<div class="field"><label for="company">Business / company name</label><input id="company" value="My Business" maxlength="120"></div>
-<div class="field"><label for="audience">Target audience</label><input id="audience" value="Small and medium businesses" maxlength="240"></div>
-<div class="field"><label for="input">Describe the task or paste source material</label><textarea id="input" minlength="5" maxlength="6000" required placeholder="Example: We provide website development and AI automation. Create a 2-week campaign to attract local business owners."></textarea></div>
-<div class="actions"><button id="submit" type="submit">Generate result</button><button class="secondary" type="button" id="refresh">Refresh history</button></div>
-<div class="status" id="status" role="status"></div>
-</form>
-<div id="latest" style="display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px"><h3>Latest result</h3><div class="result" id="result"></div><div class="actions" style="margin-top:14px"><button id="approve">Approve draft</button><button class="danger" id="reject">Reject</button></div><p class="hint">Approval only records your review decision. It does not publish content or send messages.</p></div>
+
+<body>
+
+<div class="wrap">
+
+<header class="top">
+
+    <div class="brand">
+        <div class="logo">✦</div>
+
+        <div>
+            <h1>BusinessPilot AI</h1>
+            <p class="sub">Business operations & automation workspace</p>
+        </div>
+    </div>
+
+    <span class="pill" id="mode">Checking AI mode…</span>
+
+</header>
+
+
+<section class="hero">
+
+    <h2>Turn business requests into actionable work.</h2>
+
+    <p>
+        Generate business plans, marketing campaigns, lead assessments,
+        email drafts and meeting summaries. Submit your requirements
+        and receive an email confirmation instantly after successful submission.
+    </p>
+
 </section>
-<aside class="panel"><h3>Recent tasks</h3><div id="history"><div class="empty">No tasks yet. Generate your first result.</div></div></aside>
+
+
+<div class="grid">
+
+<section class="panel">
+
+    <h3>✧ Create an automation task</h3>
+
+    <form id="taskForm">
+
+        <!-- VISITOR DETAILS -->
+
+        <div class="field">
+            <label for="name">Your full name *</label>
+
+            <input
+                id="name"
+                type="text"
+                placeholder="Enter your full name"
+                minlength="2"
+                maxlength="120"
+                autocomplete="name"
+                required
+            >
+        </div>
+
+
+        <div class="field">
+            <label for="email">Your email address *</label>
+
+            <input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                maxlength="254"
+                autocomplete="email"
+                required
+            >
+
+            <p class="email-note">
+                We will send a confirmation email to this address
+                after receiving your submission.
+            </p>
+        </div>
+
+
+        <!-- TASK DETAILS -->
+
+        <div class="field">
+
+            <label for="type">Task type</label>
+
+            <select id="type">
+
+                <option value="business_plan">
+                    Business plan outline
+                </option>
+
+                <option value="marketing_campaign">
+                    Marketing campaign
+                </option>
+
+                <option value="lead_score">
+                    Lead qualification
+                </option>
+
+                <option value="email_draft">
+                    Email draft
+                </option>
+
+                <option value="meeting_summary">
+                    Meeting summary
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="field">
+
+            <label for="company">Business / company name</label>
+
+            <input
+                id="company"
+                value="My Business"
+                maxlength="120"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label for="audience">Target audience</label>
+
+            <input
+                id="audience"
+                value="Small and medium businesses"
+                maxlength="240"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label for="input">
+                Describe the task or paste source material
+            </label>
+
+            <textarea
+                id="input"
+                minlength="5"
+                maxlength="6000"
+                required
+                placeholder="Example: We provide website development and AI automation. Create a 2-week campaign to attract local business owners."
+            ></textarea>
+
+        </div>
+
+
+        <div class="actions">
+
+            <button id="submit" type="submit">
+                Generate result & submit
+            </button>
+
+            <button
+                class="secondary"
+                type="button"
+                id="refresh"
+            >
+                Refresh history
+            </button>
+
+        </div>
+
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    </form>
+
+
+    <!-- LATEST RESULT -->
+
+    <div
+        id="latest"
+        style="display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px"
+    >
+
+        <h3>Latest result</h3>
+
+        <div class="result" id="result"></div>
+
+        <div class="actions" style="margin-top:14px">
+
+            <button id="approve">
+                Approve draft
+            </button>
+
+            <button class="danger" id="reject">
+                Reject
+            </button>
+
+        </div>
+
+        <p class="hint">
+            Approval only records your review decision.
+            It does not publish content or send additional messages.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- TASK HISTORY -->
+
+<aside class="panel">
+
+    <h3>Recent tasks</h3>
+
+    <div id="history">
+        <div class="empty">
+            No tasks yet. Generate your first result.
+        </div>
+    </div>
+
+</aside>
+
 </div>
-<p class="footer">BusinessPilot AI · Demo build · Review all AI output before using it with customers.</p>
+
+
+<p class="footer">
+    BusinessPilot AI · Demo build · Review all AI output before using it with customers.
+</p>
+
 </div>
+
+
 <script>
-let latestId=null;
-const $=id=>document.getElementById(id);
-async function api(path,options={}){const r=await fetch(path,{headers:{"Content-Type":"application/json"},...options});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.detail||"Request failed");return d}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showTask(t){latestId=t.id;$("latest").style.display="block";$("result").textContent=t.result;$("approve").disabled=t.status!=="pending_review";$("reject").disabled=t.status!=="pending_review"}
-async function refresh(){try{const d=await api("/api/tasks");$("history").innerHTML=d.tasks.length?d.tasks.map(t=>`<div class="task"><div class="taskhead"><strong>${esc(t.label)}</strong><span class="tag">${esc(t.status.replaceAll("_"," "))}</span></div><p>${esc(t.company)} · ${new Date(t.created_at).toLocaleString()}</p><button class="secondary" onclick="loadTask('${esc(t.id)}')">View result</button></div>`).join(""):'<div class="empty">No tasks yet. Generate your first result.</div>'}catch(e){$("history").innerHTML='<div class="empty">Could not load task history.</div>'}}
-async function loadTask(id){try{const d=await api("/api/tasks");const t=d.tasks.find(x=>x.id===id);if(t)showTask(t)}catch(e){$("status").textContent=e.message}}
-$("taskForm").addEventListener("submit",async e=>{e.preventDefault();$("submit").disabled=true;$("status").textContent="Working on your task…";$("latest").style.display="none";try{const d=await api("/api/tasks",{method:"POST",body:JSON.stringify({task_type:$("type").value,company:$("company").value,audience:$("audience").value,input_text:$("input").value})});showTask(d.task);$("status").textContent="Result generated and saved for review.";await refresh()}catch(err){$("status").textContent=err.message}finally{$("submit").disabled=false}});
-$("approve").onclick=async()=>{if(!latestId)return;try{const d=await api("/api/tasks/approve",{method:"POST",body:JSON.stringify({task_id:latestId})});showTask(d.task);$("status").textContent=d.message;await refresh()}catch(e){$("status").textContent=e.message}};
-$("reject").onclick=async()=>{if(!latestId)return;try{const d=await api("/api/tasks/reject",{method:"POST",body:JSON.stringify({task_id:latestId})});showTask(d.task);$("status").textContent="Task rejected.";await refresh()}catch(e){$("status").textContent=e.message}};
-$("refresh").onclick=refresh;
-api("/health").then(d=>$("mode").textContent=d.ai_configured?"Gemini AI connected":"Demo mode · API key not set").catch(()=>$("mode").textContent="Connection issue");
+
+let latestId = null;
+
+const $ = id => document.getElementById(id);
+
+
+// --------------------------------------------------
+// API REQUEST
+// --------------------------------------------------
+
+async function api(path, options = {}) {
+
+    const response = await fetch(path, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    let data = {};
+
+    try {
+        data = await response.json();
+    } catch {}
+
+    if (!response.ok) {
+
+        throw new Error(
+            data.detail || "Request failed. Please try again."
+        );
+
+    }
+
+    return data;
+}
+
+
+// --------------------------------------------------
+// HTML ESCAPING
+// --------------------------------------------------
+
+function esc(value) {
+
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char])
+    );
+
+}
+
+
+// --------------------------------------------------
+// STATUS MESSAGE
+// --------------------------------------------------
+
+function setStatus(message, type = "") {
+
+    $("status").textContent = message;
+
+    $("status").className = "status";
+
+    if (type) {
+        $("status").classList.add(type);
+    }
+
+}
+
+
+// --------------------------------------------------
+// DISPLAY TASK
+// --------------------------------------------------
+
+function showTask(task) {
+
+    latestId = task.id;
+
+    $("latest").style.display = "block";
+
+    $("result").textContent = task.result;
+
+    $("approve").disabled =
+        task.status !== "pending_review";
+
+    $("reject").disabled =
+        task.status !== "pending_review";
+
+}
+
+
+// --------------------------------------------------
+// REFRESH TASK HISTORY
+// --------------------------------------------------
+
+async function refresh() {
+
+    try {
+
+        const data = await api("/api/tasks");
+
+        $("history").innerHTML = data.tasks.length
+
+            ? data.tasks.map(task => `
+
+                <div class="task">
+
+                    <div class="taskhead">
+
+                        <strong>
+                            ${esc(task.label)}
+                        </strong>
+
+                        <span class="tag">
+                            ${esc(task.status.replaceAll("_", " "))}
+                        </span>
+
+                    </div>
+
+                    <p>
+                        ${esc(task.company)}
+                        ·
+                        ${new Date(task.created_at).toLocaleString()}
+                    </p>
+
+                    <button
+                        class="secondary"
+                        onclick="loadTask('${esc(task.id)}')"
+                    >
+                        View result
+                    </button>
+
+                </div>
+
+            `).join("")
+
+            : '<div class="empty">No tasks yet. Generate your first result.</div>';
+
+    } catch (error) {
+
+        $("history").innerHTML =
+            '<div class="empty">Could not load task history.</div>';
+
+    }
+
+}
+
+
+// --------------------------------------------------
+// LOAD EXISTING TASK
+// --------------------------------------------------
+
+async function loadTask(id) {
+
+    try {
+
+        const data = await api("/api/tasks");
+
+        const task = data.tasks.find(
+            item => item.id === id
+        );
+
+        if (task) {
+            showTask(task);
+        }
+
+    } catch (error) {
+
+        setStatus(error.message, "error");
+
+    }
+
+}
+
+
+// --------------------------------------------------
+// SUBMIT FORM
+// --------------------------------------------------
+
+$("taskForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const name = $("name").value.trim();
+
+    const email = $("email").value.trim();
+
+    const input = $("input").value.trim();
+
+
+    // Basic frontend validation.
+
+    if (name.length < 2) {
+
+        setStatus(
+            "Please enter your full name.",
+            "error"
+        );
+
+        $("name").focus();
+
+        return;
+
+    }
+
+
+    if (!$("email").validity.valid) {
+
+        setStatus(
+            "Please enter a valid email address.",
+            "error"
+        );
+
+        $("email").focus();
+
+        return;
+
+    }
+
+
+    if (input.length < 5) {
+
+        setStatus(
+            "Please describe your task in at least 5 characters.",
+            "error"
+        );
+
+        $("input").focus();
+
+        return;
+
+    }
+
+
+    $("submit").disabled = true;
+
+    $("submit").textContent = "Processing...";
+
+    $("latest").style.display = "none";
+
+    setStatus(
+        "Generating your result and sending your confirmation email..."
+    );
+
+
+    try {
+
+        const payload = {
+
+            name: name,
+
+            email: email,
+
+            task_type: $("type").value,
+
+            company: $("company").value.trim() || "My Business",
+
+            audience: $("audience").value.trim() ||
+                "General business audience",
+
+            input_text: input
+
+        };
+
+
+        const data = await api("/api/tasks", {
+
+            method: "POST",
+
+            body: JSON.stringify(payload)
+
+        });
+
+
+        // Display generated result.
+
+        showTask(data.task);
+
+
+        // Show email delivery status.
+
+        if (data.email_sent) {
+
+            setStatus(
+                "Success! Your task has been submitted and your confirmation email has been accepted by the email provider.",
+                "success"
+            );
+
+        } else {
+
+            setStatus(
+                "Your task was submitted, but email delivery was not confirmed.",
+                "error"
+            );
+
+        }
+
+
+        await refresh();
+
+    } catch (error) {
+
+        setStatus(
+            error.message,
+            "error"
+        );
+
+    } finally {
+
+        $("submit").disabled = false;
+
+        $("submit").textContent = "Generate result & submit";
+
+    }
+
+});
+
+
+// --------------------------------------------------
+// APPROVE TASK
+// --------------------------------------------------
+
+$("approve").onclick = async () => {
+
+    if (!latestId) return;
+
+    try {
+
+        const data = await api("/api/tasks/approve", {
+
+            method: "POST",
+
+            body: JSON.stringify({
+                task_id: latestId
+            })
+
+        });
+
+        showTask(data.task);
+
+        setStatus(
+            data.message,
+            "success"
+        );
+
+        await refresh();
+
+    } catch (error) {
+
+        setStatus(
+            error.message,
+            "error"
+        );
+
+    }
+
+};
+
+
+// --------------------------------------------------
+// REJECT TASK
+// --------------------------------------------------
+
+$("reject").onclick = async () => {
+
+    if (!latestId) return;
+
+    try {
+
+        const data = await api("/api/tasks/reject", {
+
+            method: "POST",
+
+            body: JSON.stringify({
+                task_id: latestId
+            })
+
+        });
+
+        showTask(data.task);
+
+        setStatus(
+            "Task rejected.",
+            "success"
+        );
+
+        await refresh();
+
+    } catch (error) {
+
+        setStatus(
+            error.message,
+            "error"
+        );
+
+    }
+
+};
+
+
+// --------------------------------------------------
+// REFRESH BUTTON
+// --------------------------------------------------
+
+$("refresh").onclick = refresh;
+
+
+// --------------------------------------------------
+// CHECK APPLICATION STATUS
+// --------------------------------------------------
+
+api("/health")
+
+    .then(data => {
+
+        $("mode").textContent = data.ai_configured
+            ? "Gemini AI connected"
+            : "Demo mode · API key not set";
+
+        if (!data.email_configured) {
+
+            console.warn(
+                "Email service is not configured on the backend."
+            );
+
+        }
+
+    })
+
+    .catch(() => {
+
+        $("mode").textContent = "Connection issue";
+
+    });
+
+
+// --------------------------------------------------
+// INITIAL HISTORY LOAD
+// --------------------------------------------------
+
 refresh();
-</script></body></html>
+
+</script>
+
+</body>
+</html>
